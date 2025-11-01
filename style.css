@@ -1,0 +1,1561 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* فرض الأرقام الإنجليزية */
+body, input, select, textarea, button, table, div, span, p, td, th {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+}
+
+.window-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 40px);
+}
+
+/* شريط العنوان */
+.title-bar {
+    background: linear-gradient(to bottom, #e8e8e8, #d0d0d0);
+    border-bottom: 1px solid #b0b0b0;
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: move;
+}
+
+.title-text {
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.user-info {
+    font-size: 12px;
+    color: #667eea;
+    margin-right: 15px;
+    padding: 3px 10px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+}
+
+.control-btn.logout {
+    background: linear-gradient(to bottom, #ff6b6b, #ee5a52);
+    border-color: #c92a2a;
+}
+
+.control-btn.logout:hover {
+    background: linear-gradient(to bottom, #ff5252, #e53935);
+}
+
+.icon {
+    font-size: 18px;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+}
+
+.control-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #999;
+    background: linear-gradient(to bottom, #f8f8f8, #e0e0e0);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.control-btn:hover {
+    background: linear-gradient(to bottom, #fff, #e8e8e8);
+}
+
+.control-btn.close:hover {
+    background: #e81123;
+    color: white;
+    border-color: #e81123;
+}
+
+/* الحاوية الرئيسية */
+.main-container {
+    display: flex;
+    flex: 1;
+}
+
+/* فوتر المبرمج */
+.developer-footer {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    text-align: center;
+    padding: 15px 20px;
+    border-top: 3px solid #667eea;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.developer-footer p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.developer-footer strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+@media print {
+    .developer-footer {
+        display: none;
+    }
+}
+
+/* القائمة الجانبية */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+    color: white;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 10px 0;
+}
+
+.nav-item {
+    padding: 15px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-right: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-right-color: #3498db;
+}
+
+.nav-icon {
+    font-size: 20px;
+}
+
+/* المحتوى */
+.content {
+    flex: 1;
+    padding: 30px;
+    background: #f5f6fa;
+    overflow-y: auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+h2 {
+    color: #34495e;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* بطاقات الإحصائيات */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.stat-icon {
+    font-size: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    width: 70px;
+    height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+.stat-info h3 {
+    font-size: 14px;
+    color: #7f8c8d;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* الأنشطة الأخيرة */
+.recent-activities {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.activities-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.activity-item {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-info {
+    flex: 1;
+}
+
+.activity-type {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.activity-details {
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+.activity-time {
+    color: #95a5a6;
+    font-size: 12px;
+}
+
+/* الأزرار */
+.btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-bottom: 20px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+.btn-success {
+    background: #27ae60;
+    color: white;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+.btn-danger {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+.btn-info {
+    background: #3498db;
+    color: white;
+    padding: 8px 15px;
+    font-size: 12px;
+}
+
+/* البحث */
+.search-box {
+    margin-bottom: 20px;
+}
+
+.search-box input {
+    width: 100%;
+    max-width: 400px;
+    padding: 12px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 25px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* الجداول */
+.table-container {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.data-table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.data-table th {
+    padding: 15px;
+    text-align: right;
+    font-weight: 600;
+}
+
+.data-table td {
+    padding: 15px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.data-table tbody tr {
+    transition: background 0.3s;
+}
+
+.data-table tbody tr:hover {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-available {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-rented {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-sold {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.status-active {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.status-returned {
+    background: #d4edda;
+    color: #155724;
+}
+
+/* النوافذ المنبثقة */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    margin: 30px auto;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.3s;
+}
+
+.modal-large {
+    max-width: 800px;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    color: white;
+    margin: 0;
+    font-size: 20px;
+}
+
+.close {
+    font-size: 30px;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.close:hover {
+    transform: rotate(90deg);
+}
+
+/* النماذج */
+form {
+    padding: 25px;
+}
+
+.form-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-right: 4px solid #667eea;
+}
+
+.section-title {
+    color: #2c3e50;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.required {
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #95a5a6;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* معاينة الصور */
+.image-preview {
+    margin-top: 15px;
+    min-height: 150px;
+    border: 2px dashed #e0e0e0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.image-preview.empty::after {
+    content: 'لم يتم اختيار صورة';
+    color: #95a5a6;
+    font-size: 14px;
+}
+
+.dress-image-cell {
+    width: 80px;
+    height: 80px;
+    padding: 5px !important;
+}
+
+.dress-image-cell img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid #e0e0e0;
+    transition: transform 0.3s;
+}
+
+.dress-image-cell img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.dress-image-placeholder {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #f5f6fa 0%, #e8e9ed 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    border: 2px solid #e0e0e0;
+}
+
+/* نافذة عرض الصورة */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    animation: fadeIn 0.3s;
+}
+
+.image-modal-content {
+    margin: auto;
+    display: block;
+    max-width: 90%;
+    max-height: 90%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: zoomIn 0.3s;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.image-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.image-modal-close:hover {
+    color: #e74c3c;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+/* التقارير */
+.reports-section {
+    margin-bottom: 40px;
+}
+
+.reports-section h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #667eea;
+    font-size: 22px;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.report-card h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+.report-card p {
+    color: #7f8c8d;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.report-details p {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f8f9fa;
+}
+
+.report-details p:last-child {
+    border-bottom: none;
+}
+
+.report-card span {
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.report-details .highlight {
+    color: #667eea;
+    font-weight: 600;
+}
+
+.report-details .highlight span {
+    color: #667eea;
+}
+
+.report-card.total {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.report-card.total h3 {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.report-card.total .report-details p,
+.report-card.total p {
+    color: rgba(255, 255, 255, 0.9);
+    border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.report-card.total span {
+    color: white;
+}
+
+.total-income {
+    font-size: 28px;
+    font-weight: bold;
+    color: #27ae60;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.report-card.total .total-income {
+    color: white;
+    font-size: 32px;
+}
+
+/* رسوم بيانية */
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-size: 18px;
+}
+
+.revenue-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.chart-bar {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.bar-label {
+    min-width: 80px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.bar-wrapper {
+    flex: 1;
+    background: #ecf0f1;
+    border-radius: 10px;
+    height: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+    transition: width 0.5s ease;
+}
+
+.bar-value {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.status-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.status-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.status-color.available {
+    background: #27ae60;
+}
+
+.status-color.rented {
+    background: #f39c12;
+}
+
+.status-color.sold {
+    background: #e74c3c;
+}
+
+.status-item span {
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.status-item strong {
+    color: #667eea;
+    margin-right: 5px;
+}
+
+.no-data {
+    text-align: center;
+    color: #95a5a6;
+    font-style: italic;
+}
+
+.report-actions {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.report-actions .btn {
+    padding: 15px 40px;
+    font-size: 16px;
+}
+
+/* كشف الحساب */
+.statement-content {
+    padding: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.statement-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #667eea;
+}
+
+.statement-header h3 {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.statement-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.statement-info p {
+    margin: 5px 0;
+    color: #2c3e50;
+}
+
+.statement-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.statement-table th,
+.statement-table td {
+    padding: 12px;
+    text-align: right;
+    border: 1px solid #e0e0e0;
+}
+
+.statement-table th {
+    background: #667eea;
+    color: white;
+    font-weight: 600;
+}
+
+.statement-table tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.statement-table .debit {
+    color: #e74c3c;
+}
+
+.statement-table .credit {
+    color: #27ae60;
+}
+
+.statement-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.statement-summary h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.statement-summary .balance {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+/* إيصالات القبض والدفع */
+.receipt-print {
+    padding: 40px;
+    background: white;
+}
+
+.receipt-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #2c3e50;
+}
+
+.receipt-header h2 {
+    color: #2c3e50;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.receipt-header .company-name {
+    font-size: 20px;
+    color: #667eea;
+    font-weight: 600;
+}
+
+.receipt-body {
+    margin: 30px 0;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.receipt-row label {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.receipt-row span {
+    color: #555;
+}
+
+.receipt-amount {
+    background: #f8f9fa;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.receipt-amount .amount-label {
+    font-size: 18px;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.receipt-amount .amount-value {
+    font-size: 36px;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.receipt-footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2px solid #e0e0e0;
+}
+
+.receipt-signature {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 50px;
+}
+
+.receipt-signature div {
+    text-align: center;
+    width: 200px;
+}
+
+.receipt-signature .signature-line {
+    border-top: 2px solid #2c3e50;
+    padding-top: 10px;
+    margin-top: 60px;
+}
+
+@media print {
+    .sidebar,
+    .title-bar,
+    .report-actions,
+    .btn {
+        display: none !important;
+    }
+    
+    .content {
+        padding: 0;
+    }
+    
+    #reports h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 3px solid #667eea;
+    }
+    
+    #reports h1::before {
+        content: '👗 ';
+    }
+    
+    #reports h1::after {
+        content: '';
+        display: block;
+        text-align: center;
+        font-size: 14px;
+        color: #7f8c8d;
+        margin-top: 10px;
+        font-weight: normal;
+    }
+    
+    .report-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+    
+    body {
+        background: white;
+    }
+    
+    .window-container {
+        box-shadow: none;
+        max-width: 100%;
+    }
+    
+    .main-container {
+        display: block;
+    }
+    
+    #reports {
+        display: block !important;
+    }
+    
+    .reports-section {
+        page-break-inside: avoid;
+    }
+    
+    .reports-section h2 {
+        color: #2c3e50 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .report-card.total {
+        background: #667eea !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .report-card.total h3,
+    .report-card.total .report-details p,
+    .report-card.total span,
+    .report-card.total .total-income {
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .bar {
+        background: #667eea !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .status-color {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    
+    .chart-card,
+    .report-card {
+        page-break-inside: avoid;
+    }
+}
+
+.total-income {
+    font-size: 32px;
+    font-weight: bold;
+    color: #27ae60;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* الخزينة */
+.treasury-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.treasury-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.treasury-card h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.balance-amount {
+    font-size: 42px;
+    font-weight: bold;
+    color: #27ae60;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.treasury-stats {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+}
+
+.treasury-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.stat-label {
+    font-size: 16px;
+    color: #7f8c8d;
+    font-weight: 600;
+}
+
+.stat-value {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.stat-value.income {
+    color: #27ae60;
+}
+
+.stat-value.expense {
+    color: #e74c3c;
+}
+
+/* الأصول والتجهيزات */
+.assets-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.asset-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.asset-card:hover {
+    transform: translateY(-5px);
+}
+
+.asset-card h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+
+.asset-amount {
+    font-size: 28px;
+    font-weight: bold;
+    color: #667eea;
+    margin-top: 10px;
+}
+
+.asset-card.total {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.asset-card.total h3 {
+    color: white;
+}
+
+.asset-card.total .asset-amount {
+    color: white;
+    font-size: 32px;
+}
+
+.assets-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    margin: 0;
+}
+
+/* نافذة الإرجاع */
+.return-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #667eea;
+}
+
+.return-info p {
+    margin: 8px 0;
+    color: #2c3e50;
+}
+
+.deposit-summary {
+    background: linear-gradient(135deg, #f5f6fa 0%, #e8e9ed 100%);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 2px solid #e0e0e0;
+}
+
+.deposit-summary > div {
+    padding: 10px 0;
+    font-size: 16px;
+    color: #2c3e50;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #d0d0d0;
+}
+
+.deposit-summary > div:last-child {
+    border-bottom: none;
+}
+
+.deposit-summary .refund-amount {
+    font-size: 18px;
+    font-weight: bold;
+    color: #27ae60;
+    margin-top: 10px;
+    padding-top: 15px;
+    border-top: 2px solid #667eea;
+}
+
+/* الإيصالات والفواتير */
+.receipt-modal .modal-content {
+    max-width: 800px;
+}
+
+.receipt-content {
+    padding: 40px;
+    background: white;
+    min-height: 400px;
+}
+
+.receipt-header {
+    text-align: center;
+    border-bottom: 3px solid #667eea;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+.receipt-header h1 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.receipt-header .company-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.receipt-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-section h3 {
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.info-label {
+    color: #7f8c8d;
+    font-weight: 600;
+}
+
+.info-value {
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.receipt-items {
+    margin-bottom: 30px;
+}
+
+.receipt-items table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.receipt-items th {
+    background: #f8f9fa;
+    padding: 12px;
+    text-align: right;
+    border-bottom: 2px solid #667eea;
+}
+
+.receipt-items td {
+    padding: 12px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.receipt-total {
+    text-align: left;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.receipt-total .total-label {
+    font-size: 18px;
+    color: #7f8c8d;
+    margin-left: 20px;
+}
+
+.receipt-total .total-amount {
+    font-size: 28px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+.receipt-footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 2px solid #ecf0f1;
+    color: #95a5a6;
+    font-size: 14px;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .receipt-content, .receipt-content * {
+        visibility: visible;
+    }
+    
+    .receipt-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+    
+    .form-actions {
+        display: none !important;
+    }
+}
+
+/* التنسيقات المسؤولة */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .data-table {
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 10px;
+    }
+}
+
+/* شريط التمرير */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}

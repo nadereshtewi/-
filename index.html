@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة البوتيك - إيجار وبيع الفساتين</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="window-container">
+        <!-- شريط العنوان -->
+        <div class="title-bar">
+            <div class="title-text">
+                <span class="icon">👗</span>
+                نظام إدارة البوتيك - إيجار وبيع الفساتين
+                <span class="user-info" id="userInfo"></span>
+            </div>
+            <div class="window-controls">
+                <button class="control-btn logout" id="logoutBtn" title="تسجيل الخروج">🚪</button>
+                <button class="control-btn minimize">_</button>
+                <button class="control-btn maximize">□</button>
+                <button class="control-btn close">×</button>
+            </div>
+        </div>
+
+        <div class="main-container">
+            <!-- القائمة الجانبية -->
+            <nav class="sidebar">
+                <div class="sidebar-header">
+                    <h2>القائمة الرئيسية</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-page="dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>لوحة التحكم</span>
+                    </li>
+                    <li class="nav-item" data-page="dresses">
+                        <span class="nav-icon">👗</span>
+                        <span>إدارة الفساتين</span>
+                    </li>
+                    <li class="nav-item" data-page="rent">
+                        <span class="nav-icon">📅</span>
+                        <span>عمليات الإيجار</span>
+                    </li>
+                    <li class="nav-item" data-page="sale">
+                        <span class="nav-icon">💰</span>
+                        <span>عمليات البيع</span>
+                    </li>
+                    <li class="nav-item" data-page="customers">
+                        <span class="nav-icon">👥</span>
+                        <span>العملاء</span>
+                    </li>
+                    <li class="nav-item" data-page="reports">
+                        <span class="nav-icon">📈</span>
+                        <span>التقارير</span>
+                    </li>
+                    <li class="nav-item" data-page="treasury">
+                        <span class="nav-icon">💼</span>
+                        <span>الخزينة</span>
+                    </li>
+                    <li class="nav-item" data-page="assets">
+                        <span class="nav-icon">📦</span>
+                        <span>الأصول والتجهيزات</span>
+                    </li>
+                    <li class="nav-item" data-page="users">
+                        <span class="nav-icon">👥</span>
+                        <span>المستخدمين والصلاحيات</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- المحتوى الرئيسي -->
+            <main class="content">
+                <!-- لوحة التحكم -->
+                <div id="dashboard" class="page active">
+                    <h1>لوحة التحكم</h1>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">👗</div>
+                            <div class="stat-info">
+                                <h3>إجمالي الفساتين</h3>
+                                <p class="stat-value" id="totalDresses">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-info">
+                                <h3>فساتين مؤجرة</h3>
+                                <p class="stat-value" id="rentedDresses">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">💼</div>
+                            <div class="stat-info">
+                                <h3>رصيد الخزينة</h3>
+                                <p class="stat-value" id="dashboardBalance">0 دينار ليبي</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">👥</div>
+                            <div class="stat-info">
+                                <h3>عدد العملاء</h3>
+                                <p class="stat-value" id="totalCustomers">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recent-activities">
+                        <h2>آخر العمليات</h2>
+                        <div id="recentActivities" class="activities-list"></div>
+                    </div>
+                </div>
+
+                <!-- إدارة الفساتين -->
+                <div id="dresses" class="page">
+                    <h1>إدارة الفساتين</h1>
+                    <button class="btn btn-primary" id="addDressBtn">إضافة فستان جديد</button>
+                    
+                    <div class="search-box">
+                        <input type="text" id="searchDress" placeholder="بحث عن فستان...">
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الصورة</th>
+                                    <th>الكود</th>
+                                    <th>الاسم</th>
+                                    <th>المقاس</th>
+                                    <th>اللون</th>
+                                    <th>سعر الإيجار</th>
+                                    <th>سعر البيع</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dressesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- عمليات الإيجار -->
+                <div id="rent" class="page">
+                    <h1>عمليات الإيجار</h1>
+                    <button class="btn btn-primary" id="addRentBtn">إضافة عملية إيجار</button>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم العملية</th>
+                                    <th>العميل</th>
+                                    <th>الفستان</th>
+                                    <th>تاريخ الاستلام</th>
+                                    <th>تاريخ الإرجاع</th>
+                                    <th>المبلغ</th>
+                                    <th>طريقة الدفع</th>
+                                    <th>الضمان</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rentTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- عمليات البيع -->
+                <div id="sale" class="page">
+                    <h1>عمليات البيع</h1>
+                    <button class="btn btn-primary" id="addSaleBtn">إضافة عملية بيع</button>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>رقم العملية</th>
+                                    <th>العميل</th>
+                                    <th>الفستان</th>
+                                    <th>التاريخ</th>
+                                    <th>المبلغ</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="saleTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- العملاء -->
+                <div id="customers" class="page">
+                    <h1>إدارة العملاء</h1>
+                    <button class="btn btn-primary" id="addCustomerBtn">إضافة عميل جديد</button>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>الاسم</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>العنوان</th>
+                                    <th>الرصيد</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- التقارير -->
+                <div id="reports" class="page">
+                    <h1>التقارير المالية والإحصائية</h1>
+                    
+                    <!-- تقارير مالية -->
+                    <div class="reports-section">
+                        <h2>📊 التقارير المالية</h2>
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h3>💰 تقرير الإيجارات</h3>
+                                <div class="report-details">
+                                    <p>إجمالي عمليات الإيجار: <span id="totalRents">0</span></p>
+                                    <p>عمليات نشطة: <span id="activeRents">0</span></p>
+                                    <p>عمليات مرتجعة: <span id="returnedRents">0</span></p>
+                                    <p class="highlight">إجمالي دخل الإيجار: <span id="totalRentIncome">0</span> دينار ليبي</p>
+                                    <p>إجمالي الضمانات: <span id="totalDeposits">0</span> دينار ليبي</p>
+                                    <p>الخصومات من الضمان: <span id="totalDeductions">0</span> دينار ليبي</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>💵 تقرير المبيعات</h3>
+                                <div class="report-details">
+                                    <p>إجمالي عمليات البيع: <span id="totalSalesCount">0</span></p>
+                                    <p>عدد الفساتين المباعة: <span id="soldDresses">0</span></p>
+                                    <p class="highlight">إجمالي دخل المبيعات: <span id="totalSalesIncome">0</span> دينار ليبي</p>
+                                    <p>متوسط سعر البيع: <span id="avgSalePrice">0</span> دينار ليبي</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>📉 تقرير المصروفات</h3>
+                                <div class="report-details">
+                                    <p>إجمالي المصروفات: <span id="totalExpensesReport">0</span> دينار ليبي</p>
+                                    <p>عدد العمليات: <span id="expensesCount">0</span></p>
+                                    <p>متوسط المصروف: <span id="avgExpense">0</span> دينار ليبي</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card total">
+                                <h3>📈 الدخل الكلي</h3>
+                                <div class="report-details">
+                                    <p>الإيرادات: <span id="totalRevenue">0</span> دينار ليبي</p>
+                                    <p>المصروفات: <span id="totalExpOut">0</span> دينار ليبي</p>
+                                    <p class="total-income" id="totalIncome">صافي الربح: 0 دينار ليبي</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تقارير المخزون -->
+                    <div class="reports-section">
+                        <h2>👗 تقارير المخزون</h2>
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h3>📦 حالة الفساتين</h3>
+                                <div class="report-details">
+                                    <p>إجمالي الفساتين: <span id="totalDressesReport">0</span></p>
+                                    <p>فساتين متاحة: <span id="availableDresses">0</span></p>
+                                    <p>فساتين مؤجرة: <span id="rentedDressesReport">0</span></p>
+                                    <p>فساتين مباعة: <span id="soldDressesReport">0</span></p>
+                                    <p>نسبة الإشغال: <span id="occupancyRate">0</span>%</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>💎 قيمة المخزون</h3>
+                                <div class="report-details">
+                                    <p>تكلفة الفساتين: <span id="dressesValue">0</span> دينار ليبي</p>
+                                    <p>قيمة التجهيزات: <span id="equipmentValue">0</span> دينار ليبي</p>
+                                    <p class="highlight">إجمالي الأصول: <span id="totalAssetsReport">0</span> دينار ليبي</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>📊 تحليل الأداء</h3>
+                                <div class="report-details">
+                                    <p>عائد الاستثمار: <span id="roi">0</span>%</p>
+                                    <p>متوسط إيجار الفستان: <span id="avgRentPrice">0</span> دينار ليبي</p>
+                                    <p>هامش الربح: <span id="profitMargin">0</span>%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تقارير العملاء -->
+                    <div class="reports-section">
+                        <h2>👥 تقارير العملاء</h2>
+                        <div class="reports-grid">
+                            <div class="report-card">
+                                <h3>👤 إحصائيات العملاء</h3>
+                                <div class="report-details">
+                                    <p>إجمالي العملاء: <span id="totalCustomersReport">0</span></p>
+                                    <p>عملاء نشطون: <span id="activeCustomers">0</span></p>
+                                    <p>متوسط الإنفاق للعميل: <span id="avgCustomerSpending">0</span> دينار ليبي</p>
+                                </div>
+                            </div>
+                            
+                            <div class="report-card">
+                                <h3>⭐ أفضل العملاء</h3>
+                                <div class="report-details" id="topCustomers">
+                                    <p class="no-data">لا توجد بيانات كافية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- رسوم بيانية -->
+                    <div class="reports-section">
+                        <h2>📈 تحليلات بصرية</h2>
+                        <div class="charts-container">
+                            <div class="chart-card">
+                                <h3>توزيع الإيرادات</h3>
+                                <div class="revenue-chart">
+                                    <div class="chart-bar">
+                                        <div class="bar-label">الإيجارات</div>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" id="rentBar" style="width: 0%"></div>
+                                            <span class="bar-value" id="rentBarValue">0%</span>
+                                        </div>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-label">المبيعات</div>
+                                        <div class="bar-wrapper">
+                                            <div class="bar" id="salesBar" style="width: 0%"></div>
+                                            <span class="bar-value" id="salesBarValue">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="chart-card">
+                                <h3>حالة الفساتين</h3>
+                                <div class="status-chart">
+                                    <div class="status-item">
+                                        <div class="status-color available"></div>
+                                        <span>متاح: <strong id="availableCount">0</strong></span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-color rented"></div>
+                                        <span>مؤجر: <strong id="rentedCount">0</strong></span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-color sold"></div>
+                                        <span>مباع: <strong id="soldCount">0</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- زر طباعة التقارير -->
+                    <div class="report-actions">
+                        <button class="btn btn-primary" onclick="app.printReports()">🖨️ طباعة التقارير</button>
+                    </div>
+                </div>
+
+                <!-- الخزينة -->
+                <div id="treasury" class="page">
+                    <h1>إدارة الخزينة</h1>
+                    
+                    <div class="treasury-summary">
+                        <div class="treasury-card balance">
+                            <h2>رصيد الخزينة</h2>
+                            <p class="balance-amount" id="treasuryBalance">0 دينار ليبي</p>
+                        </div>
+                        <div class="treasury-stats">
+                            <div class="treasury-stat">
+                                <span class="stat-label">الإيرادات:</span>
+                                <span class="stat-value income" id="totalIncoming">0 دينار ليبي</span>
+                            </div>
+                            <div class="treasury-stat">
+                                <span class="stat-label">المصروفات:</span>
+                                <span class="stat-value expense" id="totalExpenses">0 دينار ليبي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" id="addExpenseBtn">إضافة مصروف</button>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>النوع</th>
+                                    <th>الوصف</th>
+                                    <th>المبلغ</th>
+                                    <th>الرصيد</th>
+                                </tr>
+                            </thead>
+                            <tbody id="treasuryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- الأصول والتجهيزات -->
+                <div id="assets" class="page">
+                    <h1>إدارة الأصول والتجهيزات</h1>
+                    
+                    <div class="assets-summary">
+                        <div class="asset-card">
+                            <h3>👗 تكلفة الفساتين</h3>
+                            <p class="asset-amount" id="totalDressesCost">0 دينار ليبي</p>
+                        </div>
+                        <div class="asset-card">
+                            <h3>📦 قيمة التجهيزات</h3>
+                            <p class="asset-amount" id="totalEquipmentCost">0 دينار ليبي</p>
+                        </div>
+                        <div class="asset-card total">
+                            <h3>📊 إجمالي الأصول</h3>
+                            <p class="asset-amount" id="totalAssets">0 دينار ليبي</p>
+                        </div>
+                    </div>
+
+                    <div class="assets-sections">
+                        <div class="section-header">
+                            <h2>👗 تكلفة الفساتين</h2>
+                            <button class="btn btn-primary" id="updateDressCostsBtn">تحديث التكلفة</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الفستان</th>
+                                        <th>المقاس</th>
+                                        <th>اللون</th>
+                                        <th>تكلفة الشراء</th>
+                                        <th>تاريخ الشراء</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dressCostsTableBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="section-header">
+                            <h2>📦 التجهيزات والمعدات</h2>
+                            <button class="btn btn-primary" id="addEquipmentBtn">إضافة تجهيز</button>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>الاسم</th>
+                                        <th>النوع</th>
+                                        <th>التكلفة</th>
+                                        <th>تاريخ الشراء</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="equipmentTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إدارة المستخدمين -->
+                <div id="users" class="page">
+                    <h1>إدارة المستخدمين والصلاحيات</h1>
+                    <button class="btn btn-primary" id="addUserBtn">إضافة مستخدم جديد</button>
+                    
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>اسم المستخدم</th>
+                                    <th>الصلاحية</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- معلومات المبرمج -->
+        <footer class="developer-footer">
+            <p>💻 تم التطوير بواسطة: <strong>نادر الشتيوي</strong> | 📞 رقم الهاتف: <strong>0926548863</strong></p>
+        </footer>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة فستان -->
+    <div id="dressModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2 id="dressModalTitle">أدافة فستان جديد</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="dressForm">
+                <div class="form-section">
+                    <h3 class="section-title">📷 صورة الفستان</h3>
+                    <div class="form-group">
+                        <label>اختر صورة:</label>
+                        <input type="file" id="dressImage" accept="image/*">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">👗 معلومات الفستان</h3>
+                    <div class="form-group">
+                        <label>اسم الفستان: <span class="required">*</span></label>
+                        <input type="text" id="dressName" placeholder="أدخل اسم الفستان" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>المقاس: <span class="required">*</span></label>
+                            <select id="dressSize" required>
+                                <option value="">اختر المقاس</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>اللون: <span class="required">*</span></label>
+                            <input type="text" id="dressColor" placeholder="أدخل اللون" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">💰 الأسعار</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>سعر الإيجار (دينار ليبي): <span class="required">*</span></label>
+                            <input type="number" id="rentPrice" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label>سعر البيع (دينار ليبي): <span class="required">*</span></label>
+                            <input type="number" id="salePrice" min="0" step="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">📦 معلومات الشراء (اختياري)</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>تكلفة الشراء (دينار ليبي):</label>
+                            <input type="number" id="dressCost" min="0" step="0.01" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الشراء:</label>
+                            <input type="date" id="purchaseDate">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="section-title">📋 ملاحظات</h3>
+                    <div class="form-group">
+                        <label>ملاحظات إضافية:</label>
+                        <textarea id="dressNotes" rows="3" placeholder="أدخل أي ملاحظات إضافية..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">💾 حفظ الفستان</button>
+                    <button type="button" class="btn btn-secondary" id="cancelDress">❌ إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة عميل -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة عميل جديد</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="customerForm">
+                <div class="form-group">
+                    <label>اسم العميل:</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف:</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>العنوان:</label>
+                    <textarea id="customerAddress" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelCustomer">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة عملية إيجار -->
+    <div id="rentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة عملية إيجار</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="rentForm">
+                <div class="form-group">
+                    <label>العميل:</label>
+                    <select id="rentCustomer" required></select>
+                </div>
+                <div class="form-group">
+                    <label>الفستان:</label>
+                    <select id="rentDress" required></select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>تاريخ الاستلام:</label>
+                        <input type="date" id="rentStartDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الإرجاع:</label>
+                        <input type="date" id="rentEndDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>المبلغ (دينار ليبي):</label>
+                    <input type="number" id="rentAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>طريقة الدفع:</label>
+                    <select id="rentPaymentMethod" required>
+                        <option value="">اختر طريقة الدفع</option>
+                        <option value="مدفوع">مدفوع</option>
+                        <option value="آجل">آجل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>قيمة الضمان (دينار ليبي):</label>
+                    <input type="number" id="depositAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات:</label>
+                    <textarea id="rentNotes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelRent">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة عملية بيع -->
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة عملية بيع</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="saleForm">
+                <div class="form-group">
+                    <label>العميل:</label>
+                    <select id="saleCustomer" required></select>
+                </div>
+                <div class="form-group">
+                    <label>الفستان:</label>
+                    <select id="saleDress" required></select>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ:</label>
+                    <input type="date" id="saleDate" required>
+                </div>
+                <div class="form-group">
+                    <label>المبلغ (دينار ليبي):</label>
+                    <input type="number" id="saleAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات:</label>
+                    <textarea id="saleNotes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelSale">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإرجاع فستان -->
+    <div id="returnModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إرجاع فستان</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="returnForm">
+                <div class="return-info" id="returnInfo"></div>
+                <div class="form-group">
+                    <label>حالة الفستان عند الإرجاع:</label>
+                    <select id="returnCondition" required>
+                        <option value="سليم">سليم</option>
+                        <option value="مبقع">مبقع</option>
+                        <option value="ممزق">ممزق</option>
+                        <option value="مبقع وممزق">مبقع وممزق</option>
+                        <option value="أخرى">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>قيمة الخصم من الضمان (دينار ليبي):</label>
+                    <input type="number" id="deductionAmount" min="0" step="0.01" value="0">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات الإرجاع:</label>
+                    <textarea id="returnNotes" rows="3"></textarea>
+                </div>
+                <div class="deposit-summary">
+                    <div>قيمة الضمان: <span id="depositValue">0</span> دينار ليبي</div>
+                    <div>قيمة الخصم: <span id="deductValue">0</span> دينار ليبي</div>
+                    <div class="refund-amount">المبلغ المسترجع: <span id="refundValue">0</span> دينار ليبي</div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">تأكيد الإرجاع</button>
+                    <button type="button" class="btn btn-secondary" id="cancelReturn">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة مصروف -->
+    <div id="expenseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة مصروف</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="expenseForm">
+                <div class="form-group">
+                    <label>وصف المصروف:</label>
+                    <input type="text" id="expenseDescription" required>
+                </div>
+                <div class="form-group">
+                    <label>المبلغ (دينار ليبي):</label>
+                    <input type="number" id="expenseAmount" min="0" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>التاريخ:</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelExpense">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة طباعة إيصال الإيجار -->
+    <div id="rentReceiptModal" class="modal">
+        <div class="modal-content receipt-modal">
+            <div class="modal-header">
+                <h2>إيصال إيجار</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="rentReceiptContent" class="receipt-content"></div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="app.printReceipt('rent')">طباعة</button>
+                <button class="btn btn-secondary" onclick="app.closeAllModals()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة طباعة فاتورة البيع -->
+    <div id="saleInvoiceModal" class="modal">
+        <div class="modal-content receipt-modal">
+            <div class="modal-header">
+                <h2>فاتورة بيع</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="saleInvoiceContent" class="receipt-content"></div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="app.printReceipt('sale')">طباعة</button>
+                <button class="btn btn-secondary" onclick="app.closeAllModals()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة تجهيز -->
+    <div id="equipmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة تجهيز جديد</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="equipmentForm">
+                <div class="form-group">
+                    <label>اسم التجهيز:</label>
+                    <input type="text" id="equipmentName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>النوع:</label>
+                        <select id="equipmentType" required>
+                            <option value="">اختر النوع</option>
+                            <option value="أثاث">أثاث</option>
+                            <option value="أجهزة إلكترونية">أجهزة إلكترونية</option>
+                            <option value="ديكور">ديكور</option>
+                            <option value="معدات">معدات</option>
+                            <option value="إكسسوارات">إكسسوارات</option>
+                            <option value="أخرى">أخرى</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الحالة:</label>
+                        <select id="equipmentStatus" required>
+                            <option value="جديد">جديد</option>
+                            <option value="مستعمل">مستعمل</option>
+                            <option value="يحتاج صيانة">يحتاج صيانة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>التكلفة (دينار ليبي):</label>
+                        <input type="number" id="equipmentCost" min="0" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الشراء:</label>
+                        <input type="date" id="equipmentPurchaseDate" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات:</label>
+                    <textarea id="equipmentNotes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelEquipment">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لإضافة مستخدم -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="userModalTitle">إضافة مستخدم جديد</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="userForm">
+                <div class="form-group">
+                    <label>الاسم الكامل: <span class="required">*</span></label>
+                    <input type="text" id="userName" required>
+                </div>
+                <div class="form-group">
+                    <label>اسم المستخدم: <span class="required">*</span></label>
+                    <input type="text" id="userUsername" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور: <span class="required">*</span></label>
+                    <input type="password" id="userPassword" required>
+                </div>
+                <div class="form-group">
+                    <label>الصلاحية: <span class="required">*</span></label>
+                    <select id="userRole" required>
+                        <option value="">اختر الصلاحية</option>
+                        <option value="admin">مدير - صلاحيات كاملة</option>
+                        <option value="user">مستخدم - عرض وإضافة</option>
+                        <option value="viewer">مشاهد - عرض فقط</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="userActive" checked>
+                        الحساب نشط
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" id="cancelUser">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إيصال قبض -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إيصال قبض</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="receiptForm">
+                <div class="form-group">
+                    <label>العميل: <span class="required">*</span></label>
+                    <select id="receiptCustomer" required>
+                        <option value="">اختر العميل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المبلغ: <span class="required">*</span></label>
+                    <input type="number" id="receiptAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>البيان:</label>
+                    <textarea id="receiptNotes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ وطباعة</button>
+                    <button type="button" class="btn btn-secondary" id="cancelReceipt">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إيصال دفع -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إيصال دفع</h2>
+                <span class="close">&times;</span>
+            </div>
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label>العميل: <span class="required">*</span></label>
+                    <select id="paymentCustomer" required>
+                        <option value="">اختر العميل</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>المبلغ: <span class="required">*</span></label>
+                    <input type="number" id="paymentAmount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>البيان:</label>
+                    <textarea id="paymentNotes" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">حفظ وطباعة</button>
+                    <button type="button" class="btn btn-secondary" id="cancelPayment">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة كشف الحساب -->
+    <div id="statementModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>كشف حساب العميل</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="statementContent" class="statement-content"></div>
+            <div class="form-actions">
+                <button class="btn btn-primary" onclick="app.printStatement()">طباعة</button>
+                <button class="btn btn-secondary" onclick="app.closeAllModals()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إيصال قبض للطباعة -->
+    <div id="printReceiptModal" class="modal print-modal">
+        <div class="modal-content">
+            <div id="printReceiptContent" class="receipt-print"></div>
+            <div class="form-actions no-print">
+                <button class="btn btn-primary" onclick="window.print()">طباعة</button>
+                <button class="btn btn-secondary" onclick="app.closeAllModals()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إيصال دفع للطباعة -->
+    <div id="printPaymentModal" class="modal print-modal">
+        <div class="modal-content">
+            <div id="printPaymentContent" class="receipt-print"></div>
+            <div class="form-actions no-print">
+                <button class="btn btn-primary" onclick="window.print()">طباعة</button>
+                <button class="btn btn-secondary" onclick="app.closeAllModals()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
